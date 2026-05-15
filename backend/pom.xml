@@ -28,6 +28,9 @@
         <module>ServicioAutenticacion</module>
         <module>GestionEstudiantes</module>
         <module>GestionAcademica</module>
+        <module>VidaAcademica</module>
+        <module>TalleresExtracurriculares</module>
+        <module>ObservacionesSeguimiento</module>
     </modules>
 
     

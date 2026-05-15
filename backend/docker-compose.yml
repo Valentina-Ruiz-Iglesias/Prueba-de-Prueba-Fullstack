@@ -39,6 +39,45 @@ services:
       - pg_data_academica:/var/lib/postgresql/data
     restart: always
 
+  postgres-vida-academica:
+    image: postgres:15-alpine
+    container_name: postgres-vida-academica
+    environment:
+      POSTGRES_DB: db_vida_academica
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 1234
+    ports:
+      - "6436:5432"
+    volumes:
+      - pg_data_vida_academica:/var/lib/postgresql/data
+    restart: always
+
+  postgres-talleres:
+    image: postgres:15-alpine
+    container_name: postgres-talleres
+    environment:
+      POSTGRES_DB: db_talleres
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 1234
+    ports:
+      - "6437:5432"
+    volumes:
+      - pg_data_talleres:/var/lib/postgresql/data
+    restart: always
+
+  postgres-observaciones:
+    image: postgres:15-alpine
+    container_name: postgres-observaciones
+    environment:
+      POSTGRES_DB: db_observaciones
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 1234
+    ports:
+      - "6438:5432"
+    volumes:
+      - pg_data_observaciones:/var/lib/postgresql/data
+    restart: always
+
   pgadmin:
     image: dpage/pgadmin4
     container_name: pgadmin-ui
@@ -51,9 +90,15 @@ services:
       - postgres-autenticacion
       - postgres-estudiantes
       - postgres-academica
+      - postgres-vida-academica
+      - postgres-talleres
+      - postgres-observaciones
     restart: always
 
 volumes:
   pg_data_autenticacion:
   pg_data_estudiantes:
   pg_data_academica:
+  pg_data_vida_academica:
+  pg_data_talleres:
+  pg_data_observaciones:
